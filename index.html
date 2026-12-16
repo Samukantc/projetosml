@@ -112,6 +112,12 @@ h3.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 #zoomX{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1}
 .dep img{cursor:zoom-in;transition:.2s}.dep img:hover{filter:brightness(1.04);box-shadow:0 0 22px var(--glow)}
 .dep img{max-height:460px;object-fit:contain;background:var(--card2)}
+#deps{align-items:stretch;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.dep{display:flex;flex-direction:column}
+.dimgs{display:flex;gap:10px;margin-top:16px}
+.dep .dimgs img{flex:1;min-width:0;width:100%;height:260px;max-height:none;margin-top:0;object-fit:contain;background:var(--card2);border-radius:12px}
+.dep b{margin-top:auto;padding-top:14px}
+@media(max-width:900px){#deps{grid-template-columns:1fr}.dep .dimgs img{height:300px}}
 </style>
 </head>
 <body>
@@ -302,7 +308,7 @@ function comunidade(){
 }
 function provas(){
   $("deps").innerHTML = CONFIG.depoimentos.length
-    ? CONFIG.depoimentos.map(function(d){ return '<div class="dep">'+(d.destaque?'<span class="dest">'+d.destaque+'</span>':'')+'<div class="est">★★★★★</div><p style="margin:0">“'+d.texto+'”</p>'+(d.imgs||(d.img?[d.img]:[])).map(function(s){ return '<img alt="Print do feedback" src="'+s+'">'; }).join("")+'<b>'+d.nome+'</b></div>'; }).join("")
+    ? CONFIG.depoimentos.map(function(d){ return '<div class="dep">'+(d.destaque?'<span class="dest">'+d.destaque+'</span>':'')+'<div class="est">★★★★★</div><p style="margin:0">“'+d.texto+'”</p>'+'<div class="dimgs">'+(d.imgs||(d.img?[d.img]:[])).map(function(s){ return '<img alt="Print do feedback" src="'+s+'">'; }).join("")+'</div>'+'<b>'+d.nome+'</b></div>'; }).join("")
     : '<div class="vazio" style="grid-column:1/-1">Depoimentos dos alunos em breve.</div>';
   each(".dep img", $("deps"), function(im){ im.addEventListener("click", function(){ $("zoomImg").src = im.src; $("zoom").classList.remove("hidden"); }); });
 }
